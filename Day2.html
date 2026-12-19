@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Day 2 Clinic Appointments</title>
+<meta name="claude:search" content="Malayalam step-by-step guide for setting up online appointment booking with automatic reminders for a small clinic, using one scheduling tool. Bold editorial style with rotated number markers and copy-and-paste text cards. Part of a 100 businesses in 100 days series.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: sticky ink bar, tall serif hero, then three counted sections (01 needs, 02 timeline with tilted number blocks, 03 prompt cards with hard offset shadows), closing dark panel. */
+:root {
+  --paper: #f2f1ee;
+  --ink: #0e0e0e;
+  --panel: #fbfbf9;
+  --inv-bg: #0e0e0e;
+  --inv-fg: #f2f1ee;
+  --muted: #6b6a66;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-ml: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f0f0e; --ink: #f2f1ee; --panel: #181817; --inv-bg: #f2f1ee; --inv-fg: #0f0f0e; --muted: #a3a29c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f0f0e; --ink: #f2f1ee; --panel: #181817; --inv-bg: #f2f1ee; --inv-fg: #0f0f0e; --muted: #a3a29c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.8;
+  padding-left: 0; padding-right: 0; margin: 0;
+}
+.in {
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--inv-bg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--inv-bg); color: var(--inv-fg); }
+.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.bar b { font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; }
+.follow { font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; background: var(--inv-fg); color: var(--inv-bg); padding: 12px 18px; white-space: nowrap; }
+.follow:hover { opacity: .85; }
+.follow:focus-visible { outline: 3px solid var(--inv-fg); outline-offset: 3px; }
+.end .follow { background: transparent; color: var(--inv-fg); border: 2px solid var(--inv-fg); padding: 18px 26px; font-size: 16px; }
+.end .follow:hover { background: var(--inv-fg); color: var(--inv-bg); opacity: 1; }
+.handle { font-family: var(--font-display); font-style: italic; font-size: clamp(40px, 12vw, 64px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+
+.mono { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; }
+.hero { padding-block: 56px 40px; display: flex; flex-direction: column; gap: 22px; }
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ""; width: 42px; height: 2px; background: var(--ink); flex: none; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 15vw, 92px); line-height: .98; letter-spacing: -.01em; }
+h1 em { font-style: italic; display: inline-block; padding: 0 .18em; margin: 0 .04em; border: 2px solid var(--ink); border-radius: 50%; transform: rotate(-3deg); }
+.ml-sub { margin: 0; font-family: var(--font-ml); font-weight: 800; font-size: clamp(25px, 7vw, 36px); line-height: 1.35; text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-family: var(--font-ml); font-weight: 700; font-size: 15px; line-height: 1.2; padding: 12px 18px; border: 2px solid var(--ink); }
+.chip.fill { background: var(--ink); color: var(--paper); }
+.lead { margin: 0; font-size: 18px; }
+.scroll { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.scroll i { width: 2px; height: 46px; background: linear-gradient(var(--ink) 0 35%, var(--muted) 35% 100%); }
+
+section { padding-block: 44px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 10vw, 54px); line-height: 1.05; text-wrap: balance; }
+h2 small { font-family: var(--font-ml); font-weight: 800; font-size: .5em; }
+.count { font-family: var(--font-mono); font-size: 14px; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+
+.need { border: 2px solid var(--ink); background: var(--panel); padding: 24px; }
+.get { background: var(--inv-bg); color: var(--inv-fg); padding: 24px; }
+.need h3, .get h3 { margin: 0 0 8px; font-family: var(--font-ml); font-weight: 800; font-size: 16px; }
+.list { list-style: none; margin: 0; padding: 0; font-family: var(--font-ml); font-weight: 500; font-size: 18px; line-height: 1.6; }
+.list li { padding-block: 12px; border-bottom: 2px dashed currentColor; }
+.list li:last-child { border-bottom: 0; }
+
+.steps { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 40px; }
+.steps::before { content: ""; position: absolute; left: 24px; top: 20px; bottom: 20px; width: 2px; background: var(--ink); }
+.steps > li { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 20px; align-items: start; }
+.num { width: 50px; height: 50px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--font-display); font-style: italic; font-size: 32px; line-height: 1; position: relative; z-index: 1; }
+.steps > li:nth-child(odd) .num { transform: rotate(-6deg); }
+.steps > li:nth-child(even) .num { transform: rotate(5deg); }
+.steps h3 { margin: 0 0 6px; font-family: var(--font-ml); font-weight: 800; font-size: 22px; line-height: 1.45; }
+.steps p { margin: 0 0 10px; font-family: var(--font-ml); }
+.steps p:last-child { margin-bottom: 0; }
+.steps ul { margin: 0; padding-left: 20px; font-family: var(--font-ml); display: flex; flex-direction: column; gap: 6px; }
+.k { font-family: var(--font-mono); font-size: .8em; padding: 2px 8px; border: 1px solid var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); white-space: nowrap; }
+.dark { background: var(--inv-bg); color: var(--inv-fg); padding: 20px; outline: 1px solid var(--inv-fg); outline-offset: -8px; padding: 26px 24px; }
+.dark .k { border-color: var(--inv-fg); background: transparent; }
+.tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; padding: 3px 10px; border: 1px solid currentColor; }
+.tbl { overflow-x: auto; border: 2px solid var(--ink); margin-block: 10px 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 300px; font-family: var(--font-ml); font-size: 16px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ink); }
+tr:last-child td { border-bottom: 0; }
+th { background: var(--ink); color: var(--paper); font-weight: 700; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sm { font-size: 14px; color: var(--muted); }
+.dark .sm { color: inherit; opacity: .75; }
+
+.steps .card { margin-top: 14px; }
+.cards { display: flex; flex-direction: column; gap: 34px; }
+.card { border: 2px solid var(--ink); background: var(--panel); box-shadow: 8px 8px 0 var(--ink); margin-right: 8px; min-width: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-bottom: 2px solid var(--ink); }
+.card-head h3 { margin: 0; font-family: var(--font-ml); font-weight: 800; font-size: 18px; line-height: 1.4; }
+.card-head h3 span { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .2em; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.copy { flex: none; font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: 14px 18px; cursor: pointer; }
+.copy:hover { opacity: .85; }
+.copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.code { margin: 0; padding: 18px; font-family: var(--font-mono); font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.end { background: var(--inv-bg); color: var(--inv-fg); padding-block: 72px 36px; text-align: center; }
+.end .in { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.end h2 { font-size: clamp(40px, 11vw, 64px); }
+.end .ml { font-family: var(--font-ml); font-weight: 800; font-size: 20px; line-height: 1.5; margin: 0; text-wrap: balance; }
+.end .sm { max-width: 38ch; margin: 0; }
+.end .foot { margin-top: 38px; padding-top: 18px; border-top: 1px solid currentColor; width: 100%; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: .7; }
+@media (prefers-reduced-motion: no-preference) { .copy { transition: opacity .15s; } }
+</style>
+
+<header class="bar"><div class="in"><b>@automattrr</b><a class="follow" href="https://www.instagram.com/automattrr/" target="_blank" rel="noopener">Follow →</a></div></header>
+
+<main>
+  <div class="in">
+    <div class="hero">
+      <div class="eyebrow mono">Free guide · Clinic</div>
+      <h1>Clinic <em>Booking</em> + Reminder.</h1>
+      <p class="ml-sub">രോഗി മറക്കില്ല, ഡോക്ടർ ഒഴിഞ്ഞിരിക്കില്ല</p>
+      <div class="chips"><span class="chip fill">6 Steps</span><span class="chip">ക്ലിനിക്</span><span class="chip">Day 2 / 100</span></div>
+      <p class="lead">രോഗി ഒരു ലിങ്കിലൂടെ സമയം ബുക്ക് ചെയ്യും. അപ്പോയിന്റ്മെന്റിന് മുമ്പ് റിമൈൻഡർ തനിയെ പോകും. "ഇന്നായിരുന്നോ?" എന്ന് ആരും ചോദിക്കില്ല.</p>
+      <div class="scroll mono"><i></i>Scroll</div>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>How to <small>— 6 steps</small></h2></div>
+      <ol class="steps">
+        <li>
+          <div class="num">1</div>
+          <div class="dark">
+            <h3>Zoho Bookings-ൽ സൈൻ അപ്പ് ചെയ്യുക <span class="tag">TOOL</span></h3>
+            <p><b>എന്താണിത്?</b> ഓൺലൈൻ ആയി സമയം ബുക്ക് ചെയ്യാനുള്ള ആപ്പ്. രോഗിക്ക് ഒരു ലിങ്ക് തുറന്ന് ഒഴിവുള്ള സമയം തിരഞ്ഞെടുത്താൽ മതി. അക്കൗണ്ട് വേണ്ട.</p>
+            <p><b>ചെയ്യേണ്ടത്:</b> Zoho Bookings സൈറ്റിൽ ഫ്രീ പ്ലാൻ തിരഞ്ഞെടുത്ത് സൈൻ അപ്പ് ചെയ്യുക.</p>
+            <p class="sm"><b>ഫ്രീ പ്ലാനിൽ (ഞാൻ നോക്കിയപ്പോൾ):</b> ഒരാൾക്ക് മാത്രം. ഒരു സർവീസ് മാത്രം (ഒരാൾക്ക് ഒരാൾ കൺസൾട്ടേഷൻ). അപ്പോയിന്റ്മെന്റുകൾക്ക് എണ്ണ പരിധി പറഞ്ഞിട്ടില്ല. ഇമെയിൽ കൺഫർമേഷനും റിമൈൻഡറും ഉണ്ട്. എത്ര റിമൈൻഡർ എന്ന് രണ്ട് പേജിൽ രണ്ട് രീതിയിലാണ് കണ്ടത് (1 അല്ലെങ്കിൽ 3). SMS, WhatsApp എന്നിവ ഏറ്റവും മുകളിലെ പെയ്ഡ് പ്ലാനിൽ മാത്രം. അതിന്റെ വില ഞാൻ കണ്ടില്ല. സൈൻ അപ്പ് ചെയ്യുംമുമ്പ് ഇപ്പോഴത്തെ പ്ലാനും ഇന്ത്യയിലെ ലഭ്യതയും നോക്കുക.</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">2</div>
+          <div>
+            <h3>ക്ലിനിക്കിന്റെ വിവരങ്ങൾ ചേർക്കുക</h3>
+            <p>ക്ലിനിക്കിന്റെ പേരും ഡോക്ടറുടെ പേരും എഴുതുക.</p>
+            <p>ഒരു സർവീസ് ഉണ്ടാക്കുക. പേര്: "കൺസൾട്ടേഷൻ". ഒരു രോഗിക്ക് എത്ര മിനിറ്റ് വേണം എന്ന് കൊടുക്കുക. ഉദാഹരണം: 15 മിനിറ്റ്.</p>
+            <p>ഡോക്ടർ ഉള്ള ദിവസവും സമയവും കൊടുക്കുക. ഉദാഹരണം: തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ ഉച്ചയ്ക്ക് 1 വരെ, വൈകുന്നേരം 5 മുതൽ 8 വരെ.</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">3</div>
+          <div>
+            <h3>ബുക്കിംഗ് ലിങ്ക് രോഗികൾക്ക് കൊടുക്കുക</h3>
+            <p>ആപ്പിൽ നിന്ന് ബുക്കിംഗ് പേജിന്റെ ലിങ്ക് എടുക്കുക. QR കോഡ് ഉണ്ടെങ്കിൽ അതും എടുക്കുക.</p>
+            <p>ലിങ്ക് WhatsApp സ്റ്റാറ്റസിലും ഇൻസ്റ്റഗ്രാം ബയോയിലും ഇടുക. QR പ്രിന്റ് ചെയ്ത് റിസപ്ഷനിൽ വെക്കുക. താഴെയുള്ള മെസേജ് രോഗികൾക്ക് അയക്കാം.</p>
+            <div class="card">
+              <div class="card-head"><h3>രോഗികൾക്ക് അയക്കാൻ</h3><button class="copy" type="button" data-t="p1">Copy</button></div>
+              <pre class="code" id="p1">[ക്ലിനിക്കിന്റെ പേര്]: ഇനി ക്യൂ നിൽക്കേണ്ട.
+ഈ ലിങ്കിൽ സമയം ബുക്ക് ചെയ്യൂ:
+[ബുക്കിംഗ് ലിങ്ക്]
+
+ബുക്ക് ചെയ്താൽ കൺഫർമേഷനും റിമൈൻഡറും കിട്ടും.</pre>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="num">4</div>
+          <div>
+            <h3>റിമൈൻഡർ ഓണാക്കുക</h3>
+            <p>ആപ്പിലെ notification / reminder സെറ്റിംഗ്സ് തുറക്കുക. അപ്പോയിന്റ്മെന്റിന് മുമ്പ് റിമൈൻഡർ പോകണം എന്ന് കൊടുക്കുക. ഉദാഹരണം: ഒരു ദിവസം മുമ്പ്.</p>
+            <p>ഫ്രീ പ്ലാനിൽ റിമൈൻഡർ ഇമെയിൽ ആയാണ് പോകുന്നത്. അതിനാൽ ബുക്കിംഗ് ഫോമിൽ ഇമെയിൽ നിർബന്ധമാക്കുക. പല രോഗികളും ഇമെയിൽ നോക്കാറില്ല. അതിനാൽ റിസപ്ഷനിൽ ഒരു ദിവസം മുമ്പ് വിളിക്കാൻ ലിസ്റ്റ് കരുതുക, അല്ലെങ്കിൽ SMS / WhatsApp ഉള്ള പ്ലാൻ നോക്കുക.</p>
+            <p>റിമൈൻഡർ മെസേജ് എഴുതാൻ സ്ഥലം ഉണ്ടെങ്കിൽ താഴെയുള്ളത് ഉപയോഗിക്കുക.</p>
+            <div class="card">
+              <div class="card-head"><h3>റിമൈൻഡർ മെസേജ്</h3><button class="copy" type="button" data-t="p2">Copy</button></div>
+              <pre class="code" id="p2">നാളെ നിങ്ങൾക്ക് [ക്ലിനിക്കിന്റെ പേര്]-ൽ അപ്പോയിന്റ്മെന്റ് ഉണ്ട്.
+സമയം: [സമയം]
+
+വരാൻ പറ്റുന്നില്ലെങ്കിൽ ഈ ലിങ്കിൽ മാറ്റി ബുക്ക് ചെയ്യൂ:
+[ബുക്കിംഗ് ലിങ്ക്]</pre>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="num">5</div>
+          <div>
+            <h3>റിസപ്ഷനിലെ ആളോട് പറയുക</h3>
+            <p>ഫോൺ വിളിച്ച് ബുക്ക് ചെയ്യുന്നവരുടെ പേര് റിസപ്ഷനിലെ ആൾ ആപ്പിൽ ചേർക്കണം. അപ്പോൾ ഡോക്ടറുടെ കലണ്ടർ എപ്പോഴും ശരിയായിരിക്കും.</p>
+            <div class="card">
+              <div class="card-head"><h3>റിസപ്ഷനിൽ പറയാൻ</h3><button class="copy" type="button" data-t="p3">Copy</button></div>
+              <pre class="code" id="p3">1. ഫോണിൽ ബുക്ക് ചെയ്യുന്നവരെയും ആപ്പിൽ ചേർക്കുക.
+2. രോഗി വരാൻ പറ്റില്ലെന്ന് പറഞ്ഞാൽ ആ സമയം ആപ്പിൽ ഒഴിവാക്കുക.
+3. ഒഴിവായ സമയം മറ്റൊരു രോഗിക്ക് കൊടുക്കുക.
+4. വൈകുന്നേരം നാളത്തെ ലിസ്റ്റ് ഒന്ന് നോക്കുക.</pre>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="num">6</div>
+          <div>
+            <h3>സ്വന്തം ഫോണിൽ ടെസ്റ്റ് ചെയ്യുക</h3>
+            <p>തുടങ്ങുംമുമ്പ് ഇത് ചെയ്തു നോക്കുക:</p>
+            <ul>
+              <li>സ്വന്തം ഫോണിൽ ബുക്കിംഗ് ലിങ്ക് തുറന്ന് ഒരു സമയം ബുക്ക് ചെയ്യുക.</li>
+              <li>കൺഫർമേഷൻ ഇമെയിൽ വന്നോ എന്ന് നോക്കുക.</li>
+              <li>ഡോക്ടറുടെ കലണ്ടറിൽ ആ സമയം ബ്ലോക്ക് ആയോ എന്ന് നോക്കുക.</li>
+              <li>റിമൈൻഡർ കൃത്യ സമയത്ത് വരുന്നുണ്ടോ എന്ന് നോക്കുക.</li>
+            </ul>
+            <p class="sm" style="margin-top:10px">ആദ്യത്തെ ആഴ്ച റിസപ്ഷനിലെ ആൾ ലിസ്റ്റ് ശ്രദ്ധിക്കണം.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="end">
+    <div class="in">
+      <div class="mono">Next up</div>
+      <h2>Day 3</h2>
+      <p class="ml">സലൂൺ: ബുക്കിംഗ് മെസേജ് തനിയെ</p>
+      <p class="handle">@automattrr</p>
+      <p class="sm">ദിവസവും ഒരു ബിസിനസ് ഓട്ടോമേറ്റ് ചെയ്യുന്നത് കാണാൻ ഫോളോ ചെയ്യൂ.</p>
+      <a class="follow" href="https://www.instagram.com/automattrr/" target="_blank" rel="noopener">Follow on Instagram →</a>
+      <div class="foot mono"><span>100 Businesses</span><span>100 Days</span></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.getElementById(btn.getAttribute('data-t'));
+      function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(box);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+      }
+      try { navigator.clipboard.writeText(box.textContent.trim()).then(ok, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
