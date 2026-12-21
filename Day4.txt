@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Day 4 Home Baker Website (SitesPlaced) + ManyChat Auto-DM — @automattrr</title>
+<meta name="description" content="Beginner Malayalam step-by-step guide for Day 4: create a free Instagram store website on sitesplaced.com and connect ManyChat Comment-to-DM automation for home bakers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;700;800&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --paper: #f2f1ee;
+  --ink: #0e0e0e;
+  --panel: #fbfbf9;
+  --inv-bg: #0e0e0e;
+  --inv-fg: #f2f1ee;
+  --muted: #6b6a66;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-ml: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f0f0e; --ink: #f2f1ee; --panel: #181817; --inv-bg: #f2f1ee; --inv-fg: #0f0f0e; --muted: #a3a29c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f0f0e; --ink: #f2f1ee; --panel: #181817; --inv-bg: #f2f1ee; --inv-fg: #0f0f0e; --muted: #a3a29c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+img { max-width: 100%; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.8;
+  padding-left: 0; padding-right: 0; margin: 0;
+}
+.in {
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--inv-bg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--inv-bg); color: var(--inv-fg); }
+.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.bar .brand { display: flex; align-items: center; gap: 14px; }
+.bar b { font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; }
+.bar .all-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--inv-fg); opacity: .75; text-decoration: none; border-bottom: 1px solid currentColor; }
+.bar .all-link:hover { opacity: 1; }
+.follow { font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; background: var(--inv-fg); color: var(--inv-bg); padding: 12px 18px; white-space: nowrap; }
+.follow:hover { opacity: .85; }
+.follow:focus-visible { outline: 3px solid var(--inv-fg); outline-offset: 3px; }
+.end .follow { background: transparent; color: var(--inv-fg); border: 2px solid var(--inv-fg); padding: 18px 26px; font-size: 16px; }
+.end .follow:hover { background: var(--inv-fg); color: var(--inv-bg); opacity: 1; }
+.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 6px; }
+.handle { font-family: var(--font-display); font-style: italic; font-size: clamp(40px, 12vw, 64px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+
+.mono { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; }
+.hero { padding-block: 56px 40px; display: flex; flex-direction: column; gap: 22px; }
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ""; width: 42px; height: 2px; background: var(--ink); flex: none; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 15vw, 92px); line-height: .98; letter-spacing: -.01em; }
+h1 em { font-style: italic; display: inline-block; padding: 0 .18em; margin: 0 .04em; border: 2px solid var(--ink); border-radius: 50%; transform: rotate(-3deg); }
+.ml-sub { margin: 0; font-family: var(--font-ml); font-weight: 800; font-size: clamp(25px, 7vw, 36px); line-height: 1.35; text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-family: var(--font-ml); font-weight: 700; font-size: 15px; line-height: 1.2; padding: 12px 18px; border: 2px solid var(--ink); }
+.chip.fill { background: var(--ink); color: var(--paper); }
+.lead { margin: 0; font-size: 18px; font-family: var(--font-ml); }
+.scroll { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.scroll i { width: 2px; height: 46px; background: linear-gradient(var(--ink) 0 35%, var(--muted) 35% 100%); }
+
+section { padding-block: 44px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 10vw, 54px); line-height: 1.05; text-wrap: balance; }
+h2 small { font-family: var(--font-ml); font-weight: 800; font-size: .5em; }
+
+.steps { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 40px; }
+.steps::before { content: ""; position: absolute; left: 24px; top: 20px; bottom: 20px; width: 2px; background: var(--ink); }
+.steps > li { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 20px; align-items: start; }
+.num { width: 50px; height: 50px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--font-display); font-style: italic; font-size: 32px; line-height: 1; position: relative; z-index: 1; }
+.steps > li:nth-child(odd) .num { transform: rotate(-6deg); }
+.steps > li:nth-child(even) .num { transform: rotate(5deg); }
+.steps h3 { margin: 0 0 6px; font-family: var(--font-ml); font-weight: 800; font-size: 22px; line-height: 1.45; }
+.steps p { margin: 0 0 10px; font-family: var(--font-ml); }
+.steps p:last-child { margin-bottom: 0; }
+.steps ul { margin: 0; padding-left: 20px; font-family: var(--font-ml); display: flex; flex-direction: column; gap: 6px; }
+.k { font-family: var(--font-mono); font-size: .8em; padding: 2px 8px; border: 1px solid var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); white-space: nowrap; }
+.dark { background: var(--inv-bg); color: var(--inv-fg); outline: 1px solid var(--inv-fg); outline-offset: -8px; padding: 26px 24px; }
+.dark .k { border-color: var(--inv-fg); background: transparent; }
+.tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; padding: 3px 10px; border: 1px solid currentColor; }
+.sm { font-size: 14px; color: var(--muted); }
+.dark .sm { color: inherit; opacity: .78; }
+
+.steps .card { margin-top: 14px; }
+.card { border: 2px solid var(--ink); background: var(--panel); box-shadow: 8px 8px 0 var(--ink); margin-right: 8px; min-width: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-bottom: 2px solid var(--ink); }
+.card-head h3 { margin: 0; font-family: var(--font-ml); font-weight: 800; font-size: 18px; line-height: 1.4; }
+.copy { flex: none; font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: 14px 18px; cursor: pointer; }
+.copy:hover { opacity: .85; }
+.copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.code { margin: 0; padding: 18px; font-family: var(--font-mono); font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.day-grid { display: flex; flex-direction: column; gap: 24px; }
+.day-card { display: block; text-decoration: none; color: inherit; border: 2px solid var(--ink); background: var(--panel); box-shadow: 8px 8px 0 var(--ink); padding: 24px; margin-right: 8px; transition: transform .15s; }
+.day-card:hover { transform: translate(-2px, -2px); }
+.day-card.soon { opacity: .65; pointer-events: none; border-style: dashed; box-shadow: none; }
+.day-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.day-badge { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 4px 10px; }
+.day-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; }
+.day-card .ml-desc { margin: 0 0 12px; font-family: var(--font-ml); font-size: 16px; }
+.day-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.end { background: var(--inv-bg); color: var(--inv-fg); padding-block: 72px 36px; text-align: center; }
+.end .in { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.end h2 { font-size: clamp(40px, 11vw, 64px); }
+.end .ml { font-family: var(--font-ml); font-weight: 800; font-size: 20px; line-height: 1.5; margin: 0; text-wrap: balance; }
+.end .sm { max-width: 38ch; margin: 0; }
+.end .foot { margin-top: 38px; padding-top: 18px; border-top: 1px solid currentColor; width: 100%; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: .7; }
+@media (prefers-reduced-motion: no-preference) { .copy { transition: opacity .15s; } }
+
+.vid-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid var(--ink); background: var(--panel); padding: 16px 20px; margin-bottom: 30px; text-decoration: none; color: inherit; box-shadow: 6px 6px 0 var(--ink); margin-right: 6px; }
+.vid-box:hover { opacity: .88; }
+.vid-box b { display: block; font-family: var(--font-ml); font-size: 17px; line-height: 1.35; }
+.vid-box span { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.vid-btn { flex: none; font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 10px 14px; white-space: nowrap; }
+.part-divider { border-top: 2px dashed var(--ink); padding-top: 44px; }
+
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="in"><div class="brand"><b>@automattrr</b><a class="all-link" href="100days.html">All Days</a></div><a class="follow" href="https://www.instagram.com/automattrr/" target="_blank" rel="noopener">Follow →</a></div></header>
+
+<main>
+  <div class="in">
+    <div class="hero">
+      <div class="eyebrow mono">Free guide · Home Baker</div>
+      <h1>Home Baker <em>Website</em> + Auto-DM.</h1>
+      <p class="ml-sub">40 വാട്സാപ്പ് ചാറ്റ് വേണ്ട — SitesPlaced വെബ്സൈറ്റും ManyChat ഓട്ടോ-DM-ഉം</p>
+      <div class="chips"><span class="chip fill">8 Steps</span><span class="chip">SitesPlaced + ManyChat</span><span class="chip">Day 4 / 100</span></div>
+      <p class="lead">കസ്റ്റമർ റീലിൽ "CAKE" എന്ന് കമന്റ് ചെയ്താൽ ManyChat 2 സെക്കൻഡിൽ നിങ്ങളുടെ SitesPlaced ഓർഡർ ലിങ്ക് DM അയക്കും. അവിടെ നിന്ന് ഫ്ലേവർ, തൂക്കം, ഡേറ്റ്, UPI പേയ്‌മെന്റ് എല്ലാം ഒറ്റ പേജിൽ പൂർത്തിയാക്കാം.</p>
+      <div class="scroll mono"><i></i>Scroll</div>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>Part 1 <small>— SitesPlaced-ൽ വെബ്സൈറ്റ് ഉണ്ടാക്കാം</small></h2></div>
+
+      <a class="vid-box" href="https://youtu.be/OP1GNGFIcws" target="_blank" rel="noopener">
+        <div>
+          <b>വീഡിയോ ട്യൂട്ടോറിയൽ: SitesPlaced ഫ്രീ സ്റ്റോർ സെറ്റപ്പ്</b>
+          <span>YouTube · Official Sitesplaced Walkthrough (8:47)</span>
+        </div>
+        <div class="vid-btn">Watch →</div>
+      </a>
+
+      <ol class="steps">
+        <li>
+          <div class="num">1</div>
+          <div class="dark">
+            <h3>sitesplaced.com-ൽ സൈറ്റ് തുടങ്ങുക <span class="tag">TOOL</span></h3>
+            <p><b>എന്താണിത്?</b> കോഡിംഗ് ഒട്ടും അറിയാത്തവർക്കും 5 മിനിറ്റിൽ Instagram സ്റ്റോർ വെബ്സൈറ്റ് ഉണ്ടാക്കാനുള്ള ഫ്രീ AI ബിൽഡർ.</p>
+            <p><b>2 എളുപ്പവഴികൾ:</b></p>
+            <p>• <b>വേഗം ചെയ്യാൻ (30 സെക്കൻഡ്):</b> <span class="k">sitesplaced.com/import</span> തുറന്ന് നിങ്ങളുടെ Instagram <span class="k">@handle</span> പേസ്റ്റ് ചെയ്യുക. ബയോ, പ്രൊഫൈൽ ഫോട്ടോ, കേക്ക് പോസ്റ്റുകൾ എന്നിവ AI തനിയെ ഒരു റെഡി-ടു-സെൽ സ്റ്റോർ ആക്കി മാറ്റും (Instagram ലോഗിൻ വേണ്ട).</p>
+            <p>• <b>തുടക്കം മുതൽ ചെയ്യാൻ:</b> <span class="k">sitesplaced.com</span> തുറന്ന് <b>Start Free / Build My Store</b> ക്ലിക്ക് ചെയ്യുക → <b>Store Name</b> + <b>URL Slug</b> നൽകുക → ഇഷ്ടമുള്ള <b>Template</b> തിരഞ്ഞെടുക്കുക → ബിസിനസ്സ് വിവരണം നൽകി <b>Generate &amp; Create</b> അമർത്തുക.</p>
+            <p class="sm"><b>ഫ്രീ പ്ലാനിൽ:</b> yourname.sitesplaced.com ലിങ്കിൽ ഫ്രീ ആയി പബ്ലിഷ് ചെയ്യാം, 0% കമ്മീഷൻ. UPI, COD, WhatsApp ചെക്ക്ഔട്ട് ഫ്രീ ആണ് (സ്വന്തം .com ഡൊമെയ്ൻ / Razorpay വേണമെങ്കിൽ മാത്രം ₹349/മാസം Starter പ്ലാൻ).</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">2</div>
+          <div>
+            <h3>കേക്കുകളും ഓപ്ഷനുകളും ചേർക്കുക</h3>
+            <p>ഡാഷ്ബോർഡിലെ <span class="k">Products</span> സെക്ഷൻ തുറന്ന് ഏറ്റവും കൂടുതൽ വിൽക്കുന്ന 6–8 കേക്കുകൾ ചേർക്കുക (ഉദാ: Vancho, Red Velvet, Chocolate Truffle).</p>
+            <p>ഓരോ കേക്കിനും നല്ല ഫോട്ടോയും, വേരിയന്റുകളായി <span class="k">0.5 kg</span>, <span class="k">1 kg</span>, <span class="k">2 kg</span> വിലകളും, <b>Egg / Eggless</b> ഓപ്ഷനും ചേർക്കുക.</p>
+            <p><span class="k">Settings → Catalog &amp; Fields</span>-ൽ <b>Cake Message</b> (കേക്കിൽ എഴുതേണ്ട പേര്), <b>Delivery Date &amp; Time</b> എന്നിവ കസ്റ്റമർക്ക് എഴുതാൻ നിർബന്ധമാക്കുക.</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">3</div>
+          <div>
+            <h3>UPI പേയ്‌മെന്റും ഡെലിവറിയും ഓണാക്കുക</h3>
+            <p><span class="k">Settings → Payments &amp; Invoices</span> തുറന്ന് നിങ്ങളുടെ <b>UPI ID / QR</b> ചേർക്കുക (50% അല്ലെങ്കിൽ 100% അഡ്വാൻസ് ഓപ്ഷൻ).</p>
+            <p><span class="k">Settings → Checkout</span>-ൽ <b>WhatsApp Checkout</b> ഓണാക്കുക, <span class="k">Shipping</span>-ൽ നിങ്ങളുടെ ഡെലിവറി ഏരിയയും ചാർജും (അല്ലെങ്കിൽ Pickup) സെറ്റ് ചെയ്യുക.</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">4</div>
+          <div>
+            <h3>പബ്ലിഷ് ചെയ്ത് സ്റ്റോർ ലിങ്ക് കോപ്പി ചെയ്യുക</h3>
+            <p>മുകളിലെ <span class="k">Publish</span> അമർത്തുക. നിങ്ങളുടെ <span class="k">yourname.sitesplaced.com</span> ലിങ്ക് തയ്യാറായി! ഇൻസ്റ്റഗ്രാം ബയോയിലും WhatsApp-ലും ഈ ലിങ്ക് ചേർത്ത്, ഒരു ടെസ്റ്റ് ഓർഡർ ചെയ്തു നോക്കുക.</p>
+            <div class="card">
+              <div class="card-head"><h3>Instagram Bio-ൽ ഇടാൻ</h3><button class="copy" type="button" data-t="p0">Copy</button></div>
+              <pre class="code" id="p0">🎂 Fresh Homemade Cakes | [നിങ്ങളുടെ സ്ഥലം]
+👇 മെനു കാണാനും 1 മിനിറ്റിൽ ഓർഡർ ചെയ്യാനും:
+[നിങ്ങളുടെ yourname.sitesplaced.com ലിങ്ക്]</pre>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="part-divider">
+      <div class="sec-head"><h2>Part 2 <small>— ManyChat Auto-DM സെറ്റ് ചെയ്യാം</small></h2></div>
+
+      <a class="vid-box" href="https://www.youtube.com/watch?v=aGqK67lXw6M" target="_blank" rel="noopener">
+        <div>
+          <b>വീഡിയോ ട്യൂട്ടോറിയൽ: ManyChat Instagram Auto-DM സെറ്റപ്പ്</b>
+          <span>YouTube · Official Manychat Basics Tutorial (7:16)</span>
+        </div>
+        <div class="vid-btn">Watch →</div>
+      </a>
+
+      <ol class="steps">
+        <li>
+          <div class="num">5</div>
+          <div class="dark">
+            <h3>ManyChat-ൽ Instagram കണക്ട് ചെയ്യുക <span class="tag">TOOL</span></h3>
+            <p><b>എന്താണിത്?</b> ഇൻസ്റ്റഗ്രാം റീലിൽ കസ്റ്റമർ കമന്റ് ഇട്ടാൽ 2 സെക്കൻഡിൽ നിങ്ങളുടെ SitesPlaced ലിങ്ക് തനിയെ DM അയക്കുന്ന Meta-approved ടൂൾ.</p>
+            <p><b>ചെയ്യേണ്ടത്:</b> <span class="k">manychat.com</span> തുറന്ന് <b>Get Started Free</b> ക്ലിക്ക് ചെയ്ത് Instagram തിരഞ്ഞെടുക്കുക. Instagram Business അല്ലെങ്കിൽ Creator അക്കൗണ്ട് ലോഗിൻ ചെയ്ത് എല്ലാ Messaging പെർമിഷനുകളും <b>Allow</b> ചെയ്യുക.</p>
+            <p class="sm"><b>ഫ്രീ പ്ലാനിൽ:</b> 1,000 കോൺടാക്റ്റുകൾ വരെ ഫ്രീ ആണ്. അടിസ്ഥാന Comment-to-DM ഓട്ടോമേഷൻ ഫ്രീ പ്ലാനിൽ തന്നെ പ്രവർത്തിക്കും.</p>
+          </div>
+        </li>
+        <li>
+          <div class="num">6</div>
+          <div>
+            <h3>Comment Trigger &amp; കീവേഡുകൾ സെറ്റ് ചെയ്യുക</h3>
+            <p>ManyChat-ൽ <span class="k">Automation → Quick Automations</span> (അല്ലെങ്കിൽ <b>+ New Automation</b>) തുറന്ന് <b>User comments on your Post or Reel</b> തിരഞ്ഞെടുക്കുക.</p>
+            <p>നിങ്ങളുടെ കേക്ക് Reel സെലക്ട് ചെയ്ത്, കസ്റ്റമർമാർ ഇടുന്ന ഈ കീവേഡുകൾ ചേർക്കുക:</p>
+            <div class="card">
+              <div class="card-head"><h3>Trigger കീവേഡുകൾ</h3><button class="copy" type="button" data-t="p1">Copy</button></div>
+              <pre class="code" id="p1">CAKE, PRICE, MENU, ORDER, LINK, RATE</pre>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="num">7</div>
+          <div>
+            <h3>Auto-DM മെസേജിൽ SitesPlaced ലിങ്ക് ചേർക്കുക</h3>
+            <p><b>Public Reply</b> ഓണാക്കി <i>"ഓർഡർ ലിങ്ക് DM-ൽ അയച്ചിട്ടുണ്ട് 🎂"</i> എന്ന് കൊടുക്കുക.</p>
+            <p>അടുത്തതായി <b>Opening DM</b> ബ്ലോക്കിൽ താഴെയുള്ള മെസേജും, ഒരു <b>Website Button</b> ("Order Cake Now 🎂") ആയി നിങ്ങളുടെ <span class="k">yourname.sitesplaced.com</span> ലിങ്കും ചേർക്കുക:</p>
+            <div class="card">
+              <div class="card-head"><h3>Auto-DM മെസേജ്</h3><button class="copy" type="button" data-t="p2">Copy</button></div>
+              <pre class="code" id="p2">ഹായ്! [ബേക്കറിയുടെ പേര്]-ലേക്ക് സ്വാഗതം 🎂
+
+എല്ലാ കേക്കുകളുടെയും ഫോട്ടോസും വിലയും കാണാനും 1 മിനിറ്റിൽ ഓർഡർ ചെയ്യാനും താഴെയുള്ള ലിങ്ക് തുറക്കൂ:
+👉 [നിങ്ങളുടെ yourname.sitesplaced.com ലിങ്ക്]
+
+ഫ്ലേവർ, തൂക്കം, തീയതി എന്നിവ തിരഞ്ഞെടുത്ത് UPI വഴി ഓർഡർ കൺഫേം ചെയ്യാം!</pre>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Reel-ൽ Pin ചെയ്യാൻ</h3><button class="copy" type="button" data-t="p3">Copy</button></div>
+              <pre class="code" id="p3">കേക്ക് മെനുവും ഓർഡർ ലിങ്കും ഉടൻ DM-ൽ കിട്ടാൻ "CAKE" എന്ന് കമന്റ് ചെയ്യൂ 🎂👇</pre>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="num">8</div>
+          <div>
+            <h3>Set Live ആക്കി സ്വന്തം ഫോണിൽ ടെസ്റ്റ് ചെയ്യുക</h3>
+            <p>മുകളിലെ <span class="k">Set Live</span> അമർത്തിയ ശേഷം ഇത് ഉറപ്പാക്കുക:</p>
+            <ul>
+              <li>മറ്റൊരു Instagram അക്കൗണ്ടിൽ നിന്ന് നിങ്ങളുടെ Reel-ൽ <span class="k">CAKE</span> എന്ന് കമന്റ് ചെയ്യുക.</li>
+              <li>2–5 സെക്കൻഡിനുള്ളിൽ പബ്ലിക് റിപ്ലൈയും Auto-DM മെസേജും വന്നോ എന്ന് നോക്കുക.</li>
+              <li>DM-ലെ <b>Order Cake Now</b> ബട്ടൺ അമർത്തി നിങ്ങളുടെ SitesPlaced സ്റ്റോർ തുറക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.</li>
+              <li>ഒരു ടെസ്റ്റ് കേക്ക് സെലക്ട് ചെയ്ത് UPI / WhatsApp ചെക്ക്ഔട്ട് പൂർത്തിയാക്കി നോക്കുക.</li>
+            </ul>
+            <p class="sm" style="margin-top:10px">ഇനി മുതൽ കമന്റ് → DM → SitesPlaced ഓർഡർ → UPI കൺഫർമേഷൻ എല്ലാം തനിയെ നടക്കും!</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="end">
+    <div class="in">
+      <div class="mono">Next up</div>
+      <h2>Day 5</h2>
+      <p class="ml">ക്ലോത്തിംഗ് ബൊട്ടീക്ക്: ലൈവ് സ്റ്റോക്ക് കാറ്റലോഗ് + പേയ്‌മെന്റ് ലിങ്ക്</p>
+      <p class="handle">@automattrr</p>
+      <p class="sm">ദിവസവും ഒരു ബിസിനസ് ഓട്ടോമേറ്റ് ചെയ്യുന്നത് കാണാൻ ഫോളോ ചെയ്യൂ.</p>
+      <div class="end-actions">
+        <a class="follow" href="100days.html">View All Guides →</a>
+        <a class="follow" href="https://www.instagram.com/automattrr/" target="_blank" rel="noopener">Follow on Instagram →</a>
+      </div>
+      <div class="foot mono"><span>100 Businesses</span><span>100 Days</span></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.getElementById(btn.getAttribute('data-t'));
+      function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(box);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+      }
+      try { navigator.clipboard.writeText(box.textContent.trim()).then(ok, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
